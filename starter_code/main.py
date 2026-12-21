@@ -45,6 +45,12 @@ REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6380/0")
 # Initialize Langfuse client
 langfuse = get_client()
 
+# Initialize Qdrant Cloud client
+qdrant_client = QdrantClient(
+    url=os.environ["QDRANT_URL"],
+    api_key=os.environ["QDRANT_API_KEY"],
+)
+
 
 # ---------------------------
 # Load JSON Data and Build Qdrant Vector Store
@@ -95,8 +101,6 @@ def embed_documents(json_path: str) -> QdrantVectorStore | list:
 
     try:
         collection_name = "smartphones"
-        qdrant_client = QdrantClient("http://localhost:6333")
-
         collection_exists = qdrant_client.collection_exists(collection_name=collection_name)
         if not collection_exists:
             qdrant_client.create_collection(
@@ -119,9 +123,10 @@ def embed_documents(json_path: str) -> QdrantVectorStore | list:
 
         # no need to create a vector store every time
         else:
-            qdrant_store = QdrantVectorStore.from_existing_collection(
-                embedding=embeddings_model,
+            qdrant_store = QdrantVectorStore(
+                client=qdrant_client,
                 collection_name=collection_name,
+                embedding=embeddings_model,
             )
 
             return qdrant_store

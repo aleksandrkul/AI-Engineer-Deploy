@@ -69,19 +69,11 @@ This project uses [uv](https://docs.astral.sh/uv/) for Python package management
 
 ### Running the Application
 
-The application runs as a FastAPI web service. Before starting it, make sure the local services it depends on are running:
+The application runs as a FastAPI web service and uses Qdrant Cloud, Redis Cloud, and Langfuse Cloud. Copy `.env.sample` to `.env` and fill in the credentials from each service's console. Note that:
 
-| Service  | Default address            | Notes                                                                                                           |
-|----------|----------------------------|-----------------------------------------------------------------------------------------------------------------|
-| Qdrant   | `http://localhost:6333`    | Vector store; the `smartphones` collection is built on the first tool call                                      |
-| Redis    | `redis://localhost:6380/0` | Chat history; requires Redis 8+ (or Redis Stack) for the search module                                          |
-| Langfuse | `http://localhost:3000`    | Tracing and prompts; `context_system_prompt` and `review_system_prompt` must exist with the `production` label |
-
-For example, Redis can be started with:
-
-```bash
-docker run -d --name smartphones-redis -p 6380:6379 redis:8
-```
+- Redis must be version 8+ (chat history uses its search module).
+- The Langfuse project must contain the `context_system_prompt` and `review_system_prompt` prompts with the `production` label.
+- The Qdrant collection is created automatically on the first request.
 
 Start the service from the `starter_code` directory:
 
