@@ -77,15 +77,6 @@ The application runs as a FastAPI web service and uses Qdrant Cloud, Redis Cloud
 
 Start the service from the `starter_code` directory:
 
-### Running with Docker
-
-Build the image and run it with the variables from `.env`:
-
-```bash
-docker build -t hypersite:latest starter_code
-docker run --env-file starter_code/.env -p 8000:8000 hypersite:latest
-```
-
 Note that `docker run --env-file` does not strip quotes, so values in `.env` must not be quoted.
 
 ```bash
@@ -102,6 +93,15 @@ source .venv/bin/activate  # On macOS/Linux
 
 # Run the application
 python main.py
+```
+
+### Running with Docker
+
+Build the image and run it with the variables from `.env`:
+
+```bash
+docker build -t hypersite:latest starter_code
+docker run --env-file starter_code/.env -p 8000:8000 hypersite:latest
 ```
 
 ### Using the API
