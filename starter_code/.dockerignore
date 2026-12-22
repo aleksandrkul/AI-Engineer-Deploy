@@ -1,0 +1,24 @@
+# Secrets
+.env
+*.env
+
+# Virtual environment and caches
+.venv/
+**/__pycache__/
+**/*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# VCS and IDE
+.git
+.gitignore
+.idea/
+.vscode/
+
+# Docker
+Dockerfile
+.dockerignore
+
+# Misc
+*.log
+**/.DS_Store
