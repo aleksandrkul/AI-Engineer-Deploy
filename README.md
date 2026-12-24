@@ -101,7 +101,24 @@ Build the image and run it with the variables from `.env`:
 docker build -t hypersite:latest starter_code
 docker run --env-file starter_code/.env -p 8000:8000 hypersite:latest
 ```
+
 Note that `docker run --env-file` does not strip quotes, so values in `.env` must not be quoted.
+
+### Deployment to AWS EC2
+
+The image is published on Docker Hub as [`aleksandrkul94/hypersite`](https://hub.docker.com/r/aleksandrkul94/hypersite) (built for `linux/amd64`):
+
+```bash
+docker buildx build --platform linux/amd64 -t aleksandrkul94/hypersite:latest --push starter_code
+```
+
+On an EC2 instance with Docker Engine installed (a `t3.micro` needs a swap file of about 2 GB), copy `.env` to the instance and start the container:
+
+```bash
+docker run -d -p 80:8000 --name hypersite --restart always --env-file ~/.env aleksandrkul94/hypersite:latest
+```
+
+The API is then available at `http://<ec2-public-ip>/ask`, and the docs at `http://<ec2-public-ip>/docs`. The security group must allow inbound HTTP (port 80).
 
 ### Using the API
 
